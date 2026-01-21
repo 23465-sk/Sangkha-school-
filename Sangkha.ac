@@ -1,0 +1,283 @@
+ขตความรู้ของมน
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJECT: COSMOS | NASA Style</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Orbitron:wght@500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS Reset & Variables --- */
+        :root {
+            --nasa-blue: #0B3D91;
+            --nasa-red: #FC3D21;
+            --deep-space: #0b0d17;
+            --text-light: #ffffff;
+            --text-gray: #a0a0a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--deep-space);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* --- Utility Classes --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a { text-decoration: none; color: white; transition: 0.3s; }
+        a:hover { color: var(--nasa-red); }
+
+        /* --- Header / Navigation --- */
+        header {
+            padding: 20px 0;
+            position: absolute;
+            width: 100%;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .logo span { color: var(--nasa-red); }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links li a {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- Hero Section (ส่วนหัวขนาดใหญ่) --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            /* พื้นหลังแบบไล่เฉดสีเลียนแบบอวกาศ (คุณสามารถเปลี่ยนเป็นรูปภาพจริงได้) */
+            background: radial-gradient(circle at center, #1a1f35 0%, #000000 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* สร้างดาวจำลองด้วย CSS */
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px),
+                radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 3px);
+            background-size: 550px 550px, 350px 350px, 250px 250px;
+            background-position: 0 0, 40px 60px, 130px 270px;
+            opacity: 0.8;
+        }
+
+        .hero-content {
+            z-index: 1;
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border: 1px solid white;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            background-color: white;
+            color: black;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+
+        /* --- News Section (Grid) --- */
+        .news-section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            border-left: 4px solid var(--nasa-red);
+            padding-left: 15px;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .news-card {
+            background: #111;
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--nasa-blue);
+        }
+
+        .card-image {
+            height: 200px;
+            background-color: #222; /* Placeholder สีเทา */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+        }
+        
+        /* ใส่รูปจริงแทนที่ตรงนี้ */
+        .img-1 { background: linear-gradient(45deg, #2b1055, #7597de); }
+        .img-2 { background: linear-gradient(45deg, #000000, #434343); }
+        .img-3 { background: linear-gradient(45deg, #3f2b96, #a8c0ff); }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-date {
+            font-size: 0.8rem;
+            color: var(--nasa-red);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .card-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .card-content p {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 50px 0;
+            text-align: center;
+            border-top: 1px solid #333;
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">NASA<span>X</span></div>
+                <ul class="nav-links">
+                    <li><a href="#">ภารกิจ (Missions)</a></li>
+                    <li><a href="#">แกลเลอรี</a></li>
+                    <li><a href="#">NASA TV</a></li>
+                    <li><a href="#">เกี่ยวกับเรา</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>EXPLORE THE<br>UNKNOWN</h1>
+                <p>ร่วมเดินทางสู่ขอบจักรวาล ค้นพบดวงดาวใหม่ และขยายขอบเขตความรู้ของมนุษยชาติไปกับภารกิจล่าสุดของเรา</p>
+                <a href="#" class="btn">ดูภารกิจล่าสุด</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="news-section">
+        <div class="container">
+            <h2 class="section-title">ข่าวล่าสุด</h2>
+            <div class="news-grid">
+                <article class="news-card">
+                    <div class="card-image img-1"></div>
+                    <div class="card-content">
+                        <span class="card-date">21 มกราคม 2026</span>
+                        <h3>การค้นพบธารน้ำแข็งบนดาวอังคาร</h3>
+                        <p>ยานสำรวจ Perseverance ส่งภาพถ่ายชุดใหม่ที่ยืนยันร่องรอยของน้ำ...</p>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <div class="card-image img-2"></div>
+                    <div class="card-content">
+                        <span class="card-date">18 มกราคม 2026</span>
+                        <h3>กล้อง James Webb กับภาพเนบิวลาใหม่</h3>
+                        <p>เผยรายละเอียดที่ไม่เคยเห็นมาก่อนของกลุ่มก๊าซในห้วงอวกาศลึก...</p>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <div class="card-image img-3"></div>
+                    <div class="card-content">
+                        <span class="card-date">10 มกราคม 2026</span>
+                        <h3>เตรียมตัวปล่อย Artemis V</h3>
+                        <p>นักบินอวกาศชุดใหม่เตรียมพร้อมสำหรับการเดินทางกลับสู่ดวงจันทร์...</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Space Exploration Project. All rights reserved.</p>
+            <p>Designed inspired by NASA.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
